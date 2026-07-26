@@ -1,0 +1,6 @@
+{
+  "id": "vcore",
+  "name": "VCore",
+  "version": "${version}",
+  "main": "fr.shuvly.core.velocity.VCore"
+}

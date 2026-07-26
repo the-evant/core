@@ -1,0 +1,13 @@
+name: pcore
+version: '${version}'
+
+main: fr.shuvly.core.paper.PCore
+api-version: '26.1.2'
+load: POSTWORLD
+
+commands:
+  accountdump:
+  rankpush:
+  rankset:
+
+  chat:

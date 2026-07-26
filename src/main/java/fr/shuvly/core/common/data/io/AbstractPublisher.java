@@ -1,0 +1,86 @@
+package fr.shuvly.core.common.data.io;
+
+import fr.shuvly.core.common.data.redis.RedisAccess;
+import org.redisson.api.RBucket;
+import org.redisson.api.RedissonClient;
+
+import java.time.Duration;
+
+/**
+ * Basically a class that pushes some data
+ * (of a certain type T) to the Redis database.
+ *
+ * @param   <T> Type of data to push
+ */
+public abstract class AbstractPublisher<T>
+{
+
+    private final RedisAccess redisAccess;
+    private final String keyPrefix;
+
+
+    /**
+     * Creates a new Publisher.
+     *
+     * @param   redisAccess     Redis access
+     * @param   keyPrefix       Key prefix.
+     *                          For example, in {@code accounts:{uuid}},
+     *                          {@code accounts:} is the key prefix.
+     */
+    public AbstractPublisher(
+        RedisAccess redisAccess,
+        String keyPrefix
+    )
+    {
+        this.redisAccess = redisAccess;
+        this.keyPrefix = keyPrefix;
+    }
+
+
+    /**
+     * @param   key     Key
+     * @param   data    Data to push
+     */
+    public void push(
+        String key,
+        T data
+    )
+    {
+        this.push(key, data, null);
+    }
+
+    /**
+     * @param   key         Key
+     * @param   data        Data to push
+     * @param   timeout     Time after which the data will be deleted from the Redis database
+     */
+    public void push(
+        String key,
+        T data,
+        Duration timeout
+    )
+    {
+        final String redisKey = this.keyPrefix + key;
+        final RBucket<T> bucket = redisAccess.getRedissonClient().getBucket(redisKey);
+
+        if (timeout == null) {
+            bucket.set(data);
+            return;
+        }
+        bucket.set(data, timeout);
+    }
+
+    /**
+     * Deletes the key from the Redis database.
+     *
+     * @param   key     Key
+     */
+    public void remove(String key)
+    {
+        this.push(key, null);
+    }
+
+    protected RedisAccess getRedisAccess() { return redisAccess; }
+    protected RedissonClient getRedissonClient() { return redisAccess.getRedissonClient(); }
+
+}
