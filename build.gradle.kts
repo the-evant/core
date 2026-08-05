@@ -30,6 +30,8 @@ dependencies {
     implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.0")
 
     implementation("io.github.cdimascio:dotenv-java:3.2.0")
+
+    implementation("fr.mrmicky:fastboard:2.2.1")
 }
 
 tasks {
