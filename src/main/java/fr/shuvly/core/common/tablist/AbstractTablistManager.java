@@ -3,11 +3,11 @@ package fr.shuvly.core.common.tablist;
 import fr.shuvly.core.common.rank.Rank;
 import fr.shuvly.core.paper.PCore;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
+import static fr.shuvly.core.common.constant.TextParser.parse;
 
 public abstract class AbstractTablistManager
 {
@@ -15,13 +15,11 @@ public abstract class AbstractTablistManager
     private static final PCore core = PCore.getInstance();
 
     protected final Scoreboard scoreboard;
-    protected final MiniMessage miniMessage;
 
 
     public AbstractTablistManager()
     {
         this.scoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
-        this.miniMessage = MiniMessage.miniMessage();
     }
 
 
@@ -42,8 +40,7 @@ public abstract class AbstractTablistManager
             return;
         }
 
-        final Component nameFormat = miniMessage
-            .deserialize(getTablistNameFormat(player, getPlayerRank(player)));
+        final Component nameFormat = parse(getTablistNameFormat(player, getPlayerRank(player)));
 
         player.playerListName(nameFormat);
         updateSorting(player);
@@ -56,8 +53,8 @@ public abstract class AbstractTablistManager
     public void updateHeaderFooter(Player player)
     {
         final Rank rank = getPlayerRank(player);
-        final Component header = miniMessage.deserialize(getHeader(player, rank));
-        final Component footer = miniMessage.deserialize(getFooter(player, rank));
+        final Component header = parse(getHeader(player, rank));
+        final Component footer = parse(getFooter(player, rank));
 
         player.sendPlayerListHeaderAndFooter(header, footer);
     }
@@ -95,7 +92,7 @@ public abstract class AbstractTablistManager
             team = scoreboard.registerNewTeam(teamName);
         }
 
-        team.prefix(miniMessage.deserialize(getNametagPrefixFormat(player, rank)));
+        team.prefix(parse(getNametagPrefixFormat(player, rank)));
         team.addEntry(player.getName());
     }
 
