@@ -8,6 +8,8 @@ import fr.shuvly.core.common.tablist.AbstractTablistManager;
 import fr.shuvly.core.paper.command.CommandManager;
 import fr.shuvly.core.paper.listener.ListenerJoin;
 import fr.shuvly.core.paper.listener.ListenerQuit;
+import fr.shuvly.core.paper.listener.ListenerChat;
+import fr.shuvly.core.common.message.AbstractMessageManager;
 import io.github.cdimascio.dotenv.Dotenv;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -28,6 +30,7 @@ public final class PCore
     private PlayerManagersManager playerManagersManager;
 
     private AbstractTablistManager tablistManager;
+    private AbstractMessageManager messageManager;
 
 
     @Override
@@ -95,6 +98,7 @@ public final class PCore
 
         pluginManager.registerEvents(new ListenerJoin(), this);
         pluginManager.registerEvents(new ListenerQuit(), this);
+        pluginManager.registerEvents(new ListenerChat(), this);
 
         logger.info("Listeners loaded!");
     }
@@ -105,10 +109,16 @@ public final class PCore
         this.tablistManager = tablistManager;
     }
 
+    public void setMessageManager(AbstractMessageManager messageManager)
+    {
+        this.messageManager = messageManager;
+    }
+
 
     public static PCore getInstance() { return instance; }
     public RedisAccess getRedisAccess() { return this.redisAccess; }
     public PlayerManagersManager getPlayerManagersManager() { return this.playerManagersManager; }
     public AbstractTablistManager getTablistManager() { return this.tablistManager; }
+    public AbstractMessageManager getMessageManager() { return this.messageManager; }
 
 }
