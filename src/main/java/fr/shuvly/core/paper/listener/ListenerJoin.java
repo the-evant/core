@@ -4,6 +4,7 @@ import fr.shuvly.core.common.constant.Constants;
 import fr.shuvly.core.common.player.PlayerManager;
 import fr.shuvly.core.common.tablist.AbstractTablistManager;
 import fr.shuvly.core.paper.PCore;
+import fr.shuvly.core.common.message.AbstractMessageManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -12,6 +13,8 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
+
+import static fr.shuvly.core.common.constant.TextParser.parse;
 
 public class ListenerJoin
     implements Listener
@@ -48,6 +51,7 @@ public class ListenerJoin
     {
         final Player player = event.getPlayer();
         final AbstractTablistManager tablistManager = CORE.getTablistManager();
+        final AbstractMessageManager messageManager = CORE.getMessageManager();
 
         LOGGER.info("\"" + player.getName() + "\" logged in, launching login sequence...");
 
@@ -60,6 +64,16 @@ public class ListenerJoin
 
         if (tablistManager != null) {
             tablistManager.updateAllOnlinePlayers();
+        }
+
+        if (messageManager != null) {
+            final String joinMessage = messageManager.getJoinMessage(player, playerManager.getAccount().getRank());
+
+            if (joinMessage == null) {
+                event.joinMessage(null);
+            } else {
+                event.joinMessage(parse(joinMessage));
+            }
         }
 
         LOGGER.info("Login sequence successfully executed for \"" + player.getName() + "\".");
