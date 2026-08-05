@@ -63,6 +63,7 @@ tasks {
 val localServers = mapOf(
     "Proxy" to "/Users/ly/mc/srv/event/proxy/plugins",
     "Lobby" to "/Users/ly/mc/srv/event/lobby/plugins",
+    "zm" to "/Users/ly/mc/srv/event/zm/plugins",
 )
 
 localServers.forEach { (serverName, path) ->
