@@ -2,6 +2,7 @@ package fr.shuvly.core.paper.listener;
 
 import fr.shuvly.core.common.constant.Constants;
 import fr.shuvly.core.common.player.PlayerManager;
+import fr.shuvly.core.common.sidebar.SidebarManager;
 import fr.shuvly.core.common.tablist.AbstractTablistManager;
 import fr.shuvly.core.paper.PCore;
 import fr.shuvly.core.common.message.AbstractMessageManager;
@@ -52,6 +53,7 @@ public class ListenerJoin
         final Player player = event.getPlayer();
         final AbstractTablistManager tablistManager = CORE.getTablistManager();
         final AbstractMessageManager messageManager = CORE.getMessageManager();
+        final SidebarManager sidebarManager = CORE.getSidebarManager();
 
         LOGGER.info("\"" + player.getName() + "\" logged in, launching login sequence...");
 
@@ -74,6 +76,10 @@ public class ListenerJoin
             } else {
                 event.joinMessage(parse(joinMessage));
             }
+        }
+
+        if (sidebarManager != null) {
+            sidebarManager.startTracking(player);
         }
 
         LOGGER.info("Login sequence successfully executed for \"" + player.getName() + "\".");

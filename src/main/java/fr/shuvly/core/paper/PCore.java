@@ -4,6 +4,8 @@ import fr.shuvly.core.common.data.redis.RedisAccess;
 import fr.shuvly.core.common.data.redis.RedisConfiguration;
 import fr.shuvly.core.common.data.redis.RedisCredentials;
 import fr.shuvly.core.common.player.PlayerManagersManager;
+import fr.shuvly.core.common.sidebar.SidebarManager;
+import fr.shuvly.core.common.sidebar.SidebarProvider;
 import fr.shuvly.core.common.tablist.AbstractTablistManager;
 import fr.shuvly.core.paper.command.CommandManager;
 import fr.shuvly.core.paper.listener.ListenerJoin;
@@ -31,22 +33,23 @@ public final class PCore
 
     private AbstractTablistManager tablistManager;
     private AbstractMessageManager messageManager;
+    private SidebarManager sidebarManager;
 
 
     @Override
-    public void onEnable() {
+    public void onEnable()
+    {
         instance = this;
         logger = getLogger();
 
         this.initializeRedisAccess();
-        this.initializePlayerManagersManager();
+        this.initializeManagers();
         this.registerListeners();
-        new CommandManager(this.getServer().getPluginManager());
-        // ...
     }
 
     @Override
-    public void onDisable() {
+    public void onDisable()
+    {
         for (Player player: this.getServer().getOnlinePlayers()) {
             player.kick(Component.text("Nous revenons dans quelques minutes..."));
         }
@@ -75,16 +78,11 @@ public final class PCore
         logger.info("Redis access successfully initialized.");
     }
 
-    /**
-     * Initializes Player managers manager.
-     */
-    private void initializePlayerManagersManager()
-    {
-        logger.info("Initializing PlayerManagersManager...");
+    private void initializeManagers() {
+        logger.info("Initializing Managers...");
 
         this.playerManagersManager = new PlayerManagersManager();
-
-        logger.info("PlayerManagersManager successfully initialized.");
+        new CommandManager(this.getServer().getPluginManager());
     }
 
     /**
@@ -104,14 +102,14 @@ public final class PCore
     }
 
 
-    public void setTablistManager(AbstractTablistManager tablistManager)
+    public void setTablistManager(AbstractTablistManager tablistManager) { this.tablistManager = tablistManager; }
+    public void setMessageManager(AbstractMessageManager messageManager) { this.messageManager = messageManager; }
+    public void setSidebarProvider(SidebarProvider sidebarProvider)
     {
-        this.tablistManager = tablistManager;
-    }
-
-    public void setMessageManager(AbstractMessageManager messageManager)
-    {
-        this.messageManager = messageManager;
+        if (this.sidebarManager != null) {
+            this.sidebarManager.stopTicking();
+        }
+        this.sidebarManager = new SidebarManager(this, sidebarProvider);
     }
 
 
@@ -120,5 +118,6 @@ public final class PCore
     public PlayerManagersManager getPlayerManagersManager() { return this.playerManagersManager; }
     public AbstractTablistManager getTablistManager() { return this.tablistManager; }
     public AbstractMessageManager getMessageManager() { return this.messageManager; }
+    public SidebarManager getSidebarManager() { return this.sidebarManager; }
 
 }

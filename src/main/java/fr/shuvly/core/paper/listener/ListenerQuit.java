@@ -1,5 +1,6 @@
 package fr.shuvly.core.paper.listener;
 
+import fr.shuvly.core.common.sidebar.SidebarManager;
 import fr.shuvly.core.common.tablist.AbstractTablistManager;
 import fr.shuvly.core.common.message.AbstractMessageManager;
 import fr.shuvly.core.common.player.PlayerManager;
@@ -30,6 +31,7 @@ public class ListenerQuit
         final Player player = event.getPlayer();
         final AbstractTablistManager tablistManager = CORE.getTablistManager();
         final AbstractMessageManager messageManager = CORE.getMessageManager();
+        final SidebarManager sidebarManager = CORE.getSidebarManager();
 
         LOGGER.info("\"" + player.getName() + "\" logged out, launching logout sequence...");
 
@@ -53,6 +55,10 @@ public class ListenerQuit
 
         if (tablistManager != null) {
             tablistManager.removePlayer(player);
+        }
+
+        if (sidebarManager != null) {
+            sidebarManager.stopTracking(player.getUniqueId());
         }
 
         LOGGER.info("Logout sequence successfully executed for \"" + player.getName() + "\".");
