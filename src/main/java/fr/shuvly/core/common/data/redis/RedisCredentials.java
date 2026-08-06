@@ -1,6 +1,7 @@
 package fr.shuvly.core.common.data.redis;
 
-public class RedisCredentials {
+public class RedisCredentials
+{
 
     private static final int DEFAULT_PORT = 6379;
     private static final String DEFAULT_CLIENT_NAME = "CORE_REDIS_ACCESS";
@@ -25,6 +26,25 @@ public class RedisCredentials {
     )
     {
         this(host, password, DEFAULT_PORT, DEFAULT_CLIENT_NAME);
+    }
+
+    /**
+     * Creates a new credentials class for {@link RedisAccess},
+     * with default client name ({@link RedisCredentials#DEFAULT_CLIENT_NAME}).
+     *
+     * @param   host        Host (IP)
+     * @param   port        Port
+     * @param   password    Password
+     */
+    public RedisCredentials(
+        String host,
+        String port,
+        String password
+    )
+    {
+        int parsedPort = port != null ? Integer.parseInt(port) : DEFAULT_PORT;
+
+        this(host, password, parsedPort, DEFAULT_CLIENT_NAME);
     }
 
     /**

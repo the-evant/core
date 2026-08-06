@@ -70,6 +70,7 @@ public final class PCore
         this.redisAccess = new RedisAccess(
             new RedisCredentials(
                 env.get("REDIS_HOST"),
+                env.get("REDIS_PORT"),
                 env.get("REDIS_PASSWORD")
             ),
             new RedisConfiguration()
